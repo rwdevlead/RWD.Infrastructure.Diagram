@@ -80,3 +80,57 @@ The MVP for the refactor focuses on core inventory and data integrity.
 - **Dashboard Widgets**: Customizable home page with resource usage graphs.
 - **Cloud Backup**: Automated encrypted backups to S3 or Backblaze.
 - **API Keys**: Support for external scripts to update inventory items.
+
+## 6. Planned Roadmap (CI/CD, Container Publishing, Unit Testing, and Makefile)
+
+The following engineering workstreams are planned for future phases to prepare the codebase for production readiness:
+
+### 6.1 CI/CD Pipeline (GitHub Actions)
+A automated validation pipeline using GitHub Actions is planned:
+* **Backend Build Validation**: Automate C# compilation checks on every commit and PR.
+* **Frontend Build Validation**: Automate npm dependency installation and TypeScript/Vite compilation checks.
+* **Backend Unit Tests**: Automate backend unit test execution.
+* **Frontend Unit Tests**: Automate frontend component/utility tests execution.
+* **Security & Vulnerability Scanning**: Audit dependencies (`dotnet restore` auditing, `npm audit`) and check for vulnerabilities before build steps.
+* **Code Quality & Lint Checks**: Automate formatting checks (dotnet format, eslint).
+* **Required Status Checks**: Restrict main branch merges until all verification pipelines succeed.
+* **Release & Tagging**: Auto-create release drafts and apply semantic version tags on successful main-branch tags.
+
+### 6.2 Container Publishing
+An automated publishing pipeline is planned to release the unified app container:
+* **Image Registry**: Publish to **GitHub Container Registry (GHCR)** and optionally **Docker Hub**.
+* **Triggers**: Automatically build and push updated images upon release creation or new version tags.
+* **Multi-Arch Builds**: Support building for both `linux/amd64` and `linux/arm64` targets.
+* **Deployment Documentation**: Document and publish:
+  * Pulling instructions and container runner guides.
+  * Mapped host directories/volumes and port bindings.
+  * Environment variables documentation.
+  * Clear `docker run` example script and `docker-compose.yml` code block template.
+  * Step-by-step upgrade instructions.
+
+### 6.3 Unit Testing Workstream
+A dual-layer testing pipeline is planned to ensure reliability:
+* **Backend Core/API**:
+  * **Framework**: xUnit/NUnit and FluentAssertions.
+  * **Structure**: Separate test assembly (`test/Backend/RWD.Infrastructure.Diagram.Tests`).
+  * **Coverage**: Coverlet code coverage tool integration.
+* **Frontend SPA**:
+  * **Framework**: Vitest or Jest.
+  * **Structure**: Component tests (React Testing Library) and hook/utility tests.
+  * **Coverage**: Istanbul or v8 coverage reports.
+* **Rules**:
+  * Tests must run locally using direct Makefile commands.
+  * Tests must execute in the CI pipeline; failing tests must block PR merges.
+
+### 6.4 Makefile Upgrades
+The root [Makefile](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/Makefile) will eventually be updated with target definitions matching local and CI runner setups:
+* `make build` - Runs build checks on both components.
+* `make test` - Runs full backend and frontend test suites.
+* `make test-backend` - Runs C# test suites.
+* `make test-frontend` - Runs React Vitest suites.
+* `make lint` - Triggers ESLint and dotnet format checks.
+* `make security` - Performs dependency vulnerability checks.
+* `make docker-build` - Prepares the unified production container.
+* `make docker-run` - Instantiates local container validation.
+* `make release` - Tags and generates project releases.
+

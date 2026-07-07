@@ -83,6 +83,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Serve index.html as the default file and enable static asset serving for the compiled React frontend
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 // ---------------------------------------------------------------------------
 // Endpoints
 // ---------------------------------------------------------------------------
@@ -100,5 +104,8 @@ app.MapNetworkEndpoints();
 app.MapDocumentEndpoints();
 app.MapMapEndpoints();
 app.MapInventoryEndpoints();
+
+// Route all non-API paths back to the client-side SPA index.html to support React Router navigation
+app.MapFallbackToFile("index.html");
 
 app.Run();

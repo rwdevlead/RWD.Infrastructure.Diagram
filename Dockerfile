@@ -1,3 +1,11 @@
+# Build React frontend
+FROM node:20-alpine AS build-frontend
+WORKDIR /src/Frontend
+COPY src/Frontend/package*.json ./
+RUN npm ci
+COPY src/Frontend/ ./
+RUN npm run build
+
 # Base image for runtime
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 WORKDIR /app
@@ -16,7 +24,7 @@ COPY ["src/Backend/RWD.Infrastructure.Diagram.Infrastructure/RWD.Infrastructure.
 RUN dotnet restore "Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj"
 
 # Copy the rest of the source
-COPY src/Backend/ src/Backend/
+COPY src/Backend/ Backend/
 WORKDIR "/src/Backend/RWD.Infrastructure.Diagram.Api"
 RUN dotnet build "RWD.Infrastructure.Diagram.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
@@ -29,4 +37,5 @@ RUN dotnet publish "RWD.Infrastructure.Diagram.Api.csproj" -c $BUILD_CONFIGURATI
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+COPY --from=build-frontend /src/Frontend/dist ./wwwroot
 ENTRYPOINT ["dotnet", "RWD.Infrastructure.Diagram.Api.dll"]

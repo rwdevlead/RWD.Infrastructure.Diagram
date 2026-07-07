@@ -11,6 +11,7 @@ import Networks from './pages/Networks';
 import MapPage from './pages/Map';
 import DocumentsPage from './pages/Documents';
 import SettingsPage from './pages/Settings';
+import HelpPage from './pages/Help';
 
 const App: React.FC = () => {
   return (
@@ -27,6 +28,7 @@ const App: React.FC = () => {
           <Route path="map" element={<MapPage />} />
           <Route path="documents" element={<DocumentsPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="help" element={<HelpPage />} />
         </Route>
       </Routes>
     </Router>
