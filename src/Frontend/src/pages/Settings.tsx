@@ -17,7 +17,7 @@ const SettingsPage: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `homelab-hub-backup-${new Date().toISOString().split('T')[0]}.json`;
+      link.download = `infradraw-backup-${new Date().toISOString().split('T')[0]}.json`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -64,7 +64,7 @@ const SettingsPage: React.FC = () => {
       <div className="page-header">
         <div className="page-title">
           <h1>System Settings</h1>
-          <p>Configure Homelab Hub preferences and manage database imports/exports.</p>
+          <p>Configure InfraDraw preferences and manage database imports/exports.</p>
         </div>
       </div>
 

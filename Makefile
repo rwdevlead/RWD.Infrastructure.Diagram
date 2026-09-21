@@ -5,7 +5,7 @@
 # Docker container setups, and cleaning compiled frontend/backend assets.
 # ==============================================================================
 
-.PHONY: help run-backend run-frontend docker-build docker-up docker-down docker-logs clean
+.PHONY: help run-backend run-frontend docker-build docker-up docker-down docker-logs test test-backend test-frontend clean
 
 # Default target: Shows list of available commands and descriptions.
 help:
@@ -16,6 +16,9 @@ help:
 	@echo "  docker-up     - Start all docker containers defined in docker-compose.yml"
 	@echo "  docker-down   - Stop and remove docker containers"
 	@echo "  docker-logs   - Show logs from running docker containers"
+	@echo "  test          - Run both backend and frontend test suites"
+	@echo "  test-backend  - Run dotnet xUnit test suite"
+	@echo "  test-frontend - Run frontend Vitest suite"
 	@echo "  clean         - Clean build artifacts (dotnet & frontend)"
 
 # Starts the .NET 10 Minimal API project locally.
@@ -42,6 +45,17 @@ docker-down:
 # Follows stdout/stderr streams from active docker container instances.
 docker-logs:
 	docker compose logs -f
+
+# Runs both backend and frontend test suites.
+test: test-backend test-frontend
+
+# Runs the backend xUnit test project.
+test-backend:
+	dotnet test test/Backend/RWD.Infrastructure.Diagram.Tests/RWD.Infrastructure.Diagram.Tests.csproj
+
+# Runs the frontend Vitest suite.
+test-frontend:
+	cd src/Frontend && npm run test
 
 # Cleans local bin/obj C# builds and deletes Vite bundler cache and production static assets.
 clean:

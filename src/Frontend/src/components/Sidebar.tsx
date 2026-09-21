@@ -5,8 +5,8 @@ const Sidebar: React.FC = () => {
   return (
     <aside className="app-sidebar">
       <div className="sidebar-brand">
-        <div className="brand-logo">H</div>
-        <span className="brand-name">Homelab Hub</span>
+        <div className="brand-logo">I</div>
+        <span className="brand-name">InfraDraw</span>
       </div>
 
       <nav className="sidebar-nav">
@@ -134,7 +134,7 @@ const Sidebar: React.FC = () => {
       </nav>
 
       <div className="sidebar-footer">
-        <div>Homelab Hub v1.0.0</div>
+        <div>InfraDraw v1.0.0</div>
         <div>Active Environment</div>
       </div>
     </aside>

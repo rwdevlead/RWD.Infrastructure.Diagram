@@ -18,7 +18,7 @@ const Dashboard: React.FC = () => {
     <div>
       <div className="page-header">
         <div className="page-title">
-          <h1>Homelab Hub Dashboard</h1>
+          <h1>InfraDraw Dashboard</h1>
           <p>Real-time view of your home network documentation and hardware configuration.</p>
         </div>
         {isLoadingAny && (

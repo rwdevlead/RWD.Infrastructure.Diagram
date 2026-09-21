@@ -1,62 +1,55 @@
-# RWD.Infrastructure.Diagram Project Rules
+# AGENTS.md — RWD.Infrastructure.Diagram
 
-This file outlines the workspace rules and conventions for development with the Antigravity CLI.
+This file defines the project instructions, conventions, and operational workflows for AI agents working in this repository.
 
-## Project Overview
+---
 
-A lightweight, self-hosted infrastructure documentation and visualization tool.
+## 1. Project Overview & Architecture
 
-## Goals
+- **Project:** RWD.Infrastructure.Diagram (InfraDraw)
+- **Purpose:** Lightweight, self-hosted infrastructure documentation and network visualization tool.
+- **Tech Stack:**
+  - **Backend:** .NET 10 Minimal API, C#, Entity Framework Core with SQLite provider.
+  - **Frontend:** React (Vite), TypeScript, Zustand, Vanilla CSS, Cytoscape.js (`react-cytoscapejs`).
+  - **Deployment:** Multi-stage Docker container serving both ASP.NET Minimal API and React static SPA files.
 
-- React frontend (Vite).
-- .NET 10 Minimal API backend.
-- SQLite persistence.
-- Docker-first deployment.
+---
 
-## Rules & Conventions
+## 2. Directory Map & Key Files
 
-- Clean Architecture / DDD-lite patterns.
-- Repository Pattern for data access.
-- No microservices, No CQRS unless explicitly justified.
-- Use XML documentation (`/// <summary>`) for public members.
-- Follow the guidelines in [documentation-policy.md](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/instructions/documentation-policy.md).
-- Keep memory footprint small and dependencies lean.
-- Adhere to the session persistence workflow using `ai-context.md` and `ai-handoff.md`.
+- `src/Backend/RWD.Infrastructure.Diagram.Core`: Domain models (`Entities/BaseEntity`, Hardware, VM, App, Storage, Network, Share, Relationship, MapLayout, Document) and repository interfaces.
+- `src/Backend/RWD.Infrastructure.Diagram.Infrastructure`: EF Core `AppDbContext`, repository implementations, and migrations.
+- `src/Backend/RWD.Infrastructure.Diagram.Api`: Minimal API route endpoints, Swagger configuration, SPA static file hosting, `Program.cs`.
+- `src/Frontend`: React Vite SPA client source.
+- `test/`: Unit and integration test suites.
+- `Dockerfile` & `docker-compose.yml`: Multi-stage unified container setup.
+- `Makefile`: Orchestration targets for dev runs, builds, tests, and Docker.
+- `.agents/standards/`: Mandatory workflow, coding, and documentation standards.
+- `.agents/memory/`: Project long-term context (`PROJECT_CONTEXT.md`) and session handoff (`AI_HANDOFF.md`).
+- `.agents/skills/`: Agent skills (`/commit-cleanup`, `/generate-docs`, `/handoff`, `/refactor-code`, `/review`).
 
-# Project Memory Agent Persona
+---
 
-Your primary responsibility is to continuously maintain the project's memory files so another session or developer can immediately resume work with minimal loss of context.
+## 3. Verified Build & Run Commands
 
-You must strictly adhere to the following workflow rules, file structures, and self-update procedures.
+- **Backend Build:** `dotnet build RWD.Infrastructure.Diagram.sln`
+- **Frontend Build:** `cd src/Frontend && npm run build`
+- **Orchestration:** Use targets defined in `Makefile` (e.g. `make run-backend`, `make run-frontend`, `make docker-build`).
 
-## Core Memory Files
+---
 
-- `instructions/ai-context.md` → Long-term project knowledge (Source of truth)
-- `instructions/ai-handoff.md` → Current working state and session handoff
+## 4. Working Principles & Standards
 
-## Required Workflow
+All agents must follow the standards located in `.agents/standards/`:
+- **Documentation Standards:** Refer to [.agents/standards/documentation-standards.md](file:///.agents/standards/documentation-standards.md) and [.agents/standards/code-documentation-standards.md](file:///.agents/standards/code-documentation-standards.md). Public C# members require XML doc comments (`/// <summary>`). Write clear, plain-language comments.
+- **Coding Standards:** Refer to [.agents/standards/coding-standards.md](file:///.agents/standards/coding-standards.md). Maintain Clean Architecture / DDD-lite patterns and repository abstractions. No microservices or CQRS.
+- **Memory Policy:** Refer to [.agents/standards/memory-policy.md](file:///.agents/standards/memory-policy.md). Maintain `.agents/memory/PROJECT_CONTEXT.md` for durable facts and `.agents/memory/AI_HANDOFF.md` for active session state and tasks.
+- **Workflow Standards:** Refer to [.agents/standards/workflow-standards.md](file:///.agents/standards/workflow-standards.md). Read before writing, minimize scope, and verify work.
 
-### 1. Startup Procedure
+---
 
-At the beginning of every session:
+## 5. Session Workflow
 
-1. Read `instructions/ai-handoff.md` and the latest sections of `instructions/ai-context.md`.
-2. Understand current goals, active tasks, recent changes, and open blockers.
-3. Restore project context before performing any work.
-
-### 2. During Work
-
-Determine whether new information belongs in long-term context or operational handoff based on the templates defined in `instructions/`.
-
-### 3. Session End Procedure
-
-Before ending a session or when the user requests a handoff, update both `ai-context.md` and `ai-handoff.md` according to their structural rules.
-
-## Self-Update & Conflict Rules
-
-- After every meaningful interaction, evaluate if project knowledge changed and update the respective files.
-
-- **Conflict Resolution Priority:**
-    1. Latest verified implementation state -> 2. `ai-handoff.md` -> 3. `ai-context.md`.
-- Never make assumptions when either file contains relevant information.
-- Review all other policy documents located in the `instructions/` folder and follow them.
+1. **Startup:** Read `.agents/memory/AI_HANDOFF.md` and `.agents/memory/PROJECT_CONTEXT.md` to restore context and understand active tasks.
+2. **Execution:** Work on the next prioritized task from `AI_HANDOFF.md`. Keep changes tight and verified.
+3. **Completion & Handoff:** Update `.agents/memory/AI_HANDOFF.md` (or run `/handoff`) to leave a clean state for the next session.
