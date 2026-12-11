@@ -1,55 +1,76 @@
 # Workflow Standards — RWD.Infrastructure.Diagram
 
-This document establishes the mandatory workflow standards for AI agents and maintainers working directly on the **RWD.Infrastructure.Diagram** repository.
+This document defines the core software development lifecycle (SDLC) and workflow standards for developers and AI agents working on **RWD.Infrastructure.Diagram**.
 
 ---
 
-## 1. Core Workflow Principles
+## 1. Five-Phase Development Lifecycle
 
-- **Read Before Writing:** Inspect existing architecture, models, API endpoints, or UI components before introducing changes.
-- **Strict Scope Control:** Do not refactor code outside the defined scope of the instruction without explicit permission.
-- **Verification First:** Validate code, syntax, builds, and test suites after completing modifications.
-
----
-
-## 2. Session Lifecycle
-
-Every AI session operating on this repository MUST follow this 5-step lifecycle:
+All task execution and feature development MUST follow this 5-phase lifecycle:
 
 ```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│  1. Orient  │ ──> │  2. Plan    │ ──> │ 3. Execute  │ ──> │ 4. Verify   │ ──> │ 5. Hand Off │
-└─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘
+┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│ 1. Orient    │ ──> │ 2. Plan      │ ──> │ 3. Implement │ ──> │ 4. Verify    │ ──> │ 5. Hand Off  │
+└──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
 ```
 
-### Step 1: Orient
-- Read root [`AGENTS.md`](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/AGENTS.md).
-- Read [`.agents/memory/PROJECT_CONTEXT.md`](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/.agents/memory/PROJECT_CONTEXT.md) for long-term project architecture and design decisions.
-- Read [`.agents/memory/AI_HANDOFF.md`](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/.agents/memory/AI_HANDOFF.md) to understand recent work and active tasks.
+### Phase 1: Orientation
+Before writing or modifying code, inspect repository state:
+1. Read root `AGENTS.md`.
+2. Read `.agents/memory/PROJECT_CONTEXT.md` for project architecture and technology stack context.
+3. Read `.agents/memory/AI_HANDOFF.md` for current session status and active tasks.
+4. Review applicable files in `.agents/standards/` (e.g. `coding-standards.md`, `code-documentation-standards.md`).
 
-### Step 2: Plan
-- For non-trivial structural changes, outline the proposed files, schema, or workflow before writing code.
-- Use [`.agents/templates/plan-template.md`](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/.agents/templates/plan-template.md) when presenting multi-step proposals to the user.
-- If requirements are underspecified, clarify intent before making broad edits.
-- **Questions vs. Directives:** Answer questions directly and propose action plans. Do not execute file edits on questions alone.
+### Phase 2: Planning & Alignment
+1. Formulate a step-by-step implementation plan. For non-trivial tasks, use `.agents/templates/plan-template.md`.
+2. Ensure task boundaries are clear (in-scope vs out-of-scope).
+3. If requirements are ambiguous, clarify design decisions before writing code.
+4. **Questions vs. Directives:** Answer questions and propose next actions; do not make file edits on questions alone.
 
-### Step 3: Execute
-- Make direct, token-efficient, atomic edits.
-- Maintain clean architecture boundaries (Core, Infrastructure, Api, Frontend).
-- **Strict Scope Control:** Do not refactor code outside the defined scope of the instruction without explicit permission.
+### Phase 3: Implementation
+1. Perform minimal invasive changes to fulfill requirements.
+2. Follow existing code style, architecture, and design patterns.
+3. Keep edits atomic and focused. Do not refactor code outside the scope of the instruction without asking permission.
 
-### Step 4: Verify
-- Validate markdown syntax, skill YAML frontmatter headers, and path references.
-- Run project build commands (`dotnet build RWD.Infrastructure.Diagram.sln`, `npm run build` in `src/Frontend`) or test commands.
-- **Comment-Only Verification Exemption:** Running builds and unit tests is unnecessary if changes are strictly limited to writing code comments or documentation.
+### Phase 4: Empirical Verification
+1. **Never declare success without empirical evidence** when implementing functional changes.
+2. Run automated test suites, build checks, and linters. Skip running full builds and unit tests if changes are strictly limited to comments or documentation.
+3. Verify that zero regressions were introduced.
 
-### Step 5: Hand Off
-- Execute the `/handoff` skill to update [`.agents/memory/AI_HANDOFF.md`](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/.agents/memory/AI_HANDOFF.md).
-- Record key architectural decisions or milestones in [`.agents/memory/PROJECT_CONTEXT.md`](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/.agents/memory/PROJECT_CONTEXT.md).
+### Phase 5: Handoff & Memory Sync
+1. Update `.agents/memory/AI_HANDOFF.md` with progress, completed tasks, and immediate next steps.
+2. If new canonical decisions or milestones were established, record them in `.agents/memory/PROJECT_CONTEXT.md`.
+3. Provide a concise summary of changes and open items.
 
 ---
 
-## 3. Workspace & File Hygiene
+## 2. Git & Branching Conventions
 
-- **No Stray Files:** Place scratch scripts or temporary files in the designated scratch directory.
-- **Clean Workspace:** Keep root directory clutter-free. Only canonical top-level files (`AGENTS.md`, `README.md`, `Makefile`, `Dockerfile`, `docker-compose.yml`) belong in the root.
+Follow `.agents/standards/git-and-pr-standards.md` for full git and pull/merge request workflows.
+- **Branch Protection:**
+  - Never commit directly to `main` or `master`. Always work on a dedicated topic branch.
+  - If work begins on `main`, inspect changes and switch to a new branch (`git checkout -b <branch-name>`) before staging or committing.
+- **Branch Naming:**
+  - Features: `feature/<short-description>`
+  - Bug Fixes: `fix/<short-description>`
+  - Refactoring: `refactor/<short-description>`
+  - Documentation: `docs/<short-description>`
+  - Maintenance: `chore/<short-description>`
+- **Commit Messages & Push Choice:**
+  - Follow Conventional Commits via `.agents/templates/commit-template.md`.
+  - Use clear, imperative style: `feat: add user authentication handler` or `fix: resolve null dereference in parser`.
+  - Choose push preference during commit: push immediately to remote branch or leave local.
+- **Pull Requests & Merge Requests:**
+  - Run `/commit-cleanup` before committing to ensure clean code, branch guards, and memory synchronization.
+  - Run `/create-pr` to validate quality gates, push the branch, and generate the PR/MR package with direct server links. Complete and merge on the server.
+
+---
+
+## 3. Definition of Done (DoD)
+
+A task or feature is considered **Done** only when:
+- [ ] Code builds cleanly with no errors.
+- [ ] Automated tests pass.
+- [ ] Existing codebase conventions and documentation standards are followed.
+- [ ] Project documentation and `.agents/memory/` files are updated.
+- [ ] No temporary files or debug artifacts are left behind.

@@ -25,6 +25,7 @@ Test & Quality Suite is established. Backend xUnit and Frontend Vitest suites ar
 - Configured frontend test suite with Vitest, `@testing-library/react`, and `jsdom` in `src/Frontend`.
 - Added test targets (`test`, `test-backend`, `test-frontend`) to the root `Makefile` and verified all tests pass (`make test`).
 - Configured project permission settings in `settings.json` and `.agents/settings.json` to auto-allow project `ls` commands.
+- Refreshed `.agents/` assets from `RWD.Ai.Stack`: added `/create-pr`, `/project-ai-setup`, and `/project-ai-refresh` skills; updated `/commit-cleanup` with branch guard and push choice; added `git-and-pr-standards.md`, commit and PR templates (with squash-merge changelog and What's New / What Changed split), examples, and `.github/pull_request_template.md`.
 
 ## Immediate Next Action
 Begin **Work Stream 2 (CI/CD & Publishing)**: Create `.github/workflows/ci.yml` to run backend and frontend builds, tests, and security audits on pull requests and pushes to main.

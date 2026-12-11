@@ -24,9 +24,9 @@ This file defines the project instructions, conventions, and operational workflo
 - `test/`: Unit and integration test suites.
 - `Dockerfile` & `docker-compose.yml`: Multi-stage unified container setup.
 - `Makefile`: Orchestration targets for dev runs, builds, tests, and Docker.
-- `.agents/standards/`: Mandatory workflow, coding, and documentation standards.
+- `.agents/standards/`: Mandatory workflow, coding, git/PR, and documentation standards.
 - `.agents/memory/`: Project long-term context (`PROJECT_CONTEXT.md`) and session handoff (`AI_HANDOFF.md`).
-- `.agents/skills/`: Agent skills (`/commit-cleanup`, `/generate-docs`, `/handoff`, `/refactor-code`, `/review`).
+- `.agents/skills/`: Agent skills (`/commit-cleanup`, `/create-pr`, `/generate-docs`, `/handoff`, `/project-ai-refresh`, `/project-ai-setup`, `/refactor-code`, `/review`).
 
 ---
 
@@ -34,6 +34,7 @@ This file defines the project instructions, conventions, and operational workflo
 
 - **Backend Build:** `dotnet build RWD.Infrastructure.Diagram.sln`
 - **Frontend Build:** `cd src/Frontend && npm run build`
+- **Tests:** `make test` (`test-backend` and `test-frontend`)
 - **Orchestration:** Use targets defined in `Makefile` (e.g. `make run-backend`, `make run-frontend`, `make docker-build`).
 
 ---
@@ -41,10 +42,14 @@ This file defines the project instructions, conventions, and operational workflo
 ## 4. Working Principles & Standards
 
 All agents must follow the standards located in `.agents/standards/`:
-- **Documentation Standards:** Refer to [.agents/standards/documentation-standards.md](file:///.agents/standards/documentation-standards.md) and [.agents/standards/code-documentation-standards.md](file:///.agents/standards/code-documentation-standards.md). Public C# members require XML doc comments (`/// <summary>`). Write clear, plain-language comments.
-- **Coding Standards:** Refer to [.agents/standards/coding-standards.md](file:///.agents/standards/coding-standards.md). Maintain Clean Architecture / DDD-lite patterns and repository abstractions. No microservices or CQRS.
-- **Memory Policy:** Refer to [.agents/standards/memory-policy.md](file:///.agents/standards/memory-policy.md). Maintain `.agents/memory/PROJECT_CONTEXT.md` for durable facts and `.agents/memory/AI_HANDOFF.md` for active session state and tasks.
-- **Workflow Standards:** Refer to [.agents/standards/workflow-standards.md](file:///.agents/standards/workflow-standards.md). Read before writing, minimize scope, and verify work.
+- **Git & PR Standards:** Refer to [.agents/standards/git-and-pr-standards.md](.agents/standards/git-and-pr-standards.md). Branch protection prohibits direct commits to `main`. Follow Conventional Commits, provide squash-merge commit logs, and prepare PRs via git with server-side completion.
+- **Workflow Standards:** Refer to [.agents/standards/workflow-standards.md](.agents/standards/workflow-standards.md). Follow the 5-phase SDLC (`Orient` -> `Plan` -> `Execute` -> `Verify` -> `Hand Off`).
+- **Coding Standards:** Refer to [.agents/standards/coding-standards.md](.agents/standards/coding-standards.md). Maintain Clean Architecture / DDD-lite patterns and repository abstractions. No microservices or CQRS.
+- **Documentation Standards:** Refer to [.agents/standards/documentation-standards.md](.agents/standards/documentation-standards.md) and [.agents/standards/code-documentation-standards.md](.agents/standards/code-documentation-standards.md). Public C# members require XML doc comments (`/// <summary>`). Write clear, plain-language comments.
+- **Memory Policy:** Refer to [.agents/standards/memory-policy.md](.agents/standards/memory-policy.md). Maintain `.agents/memory/PROJECT_CONTEXT.md` for durable facts and `.agents/memory/AI_HANDOFF.md` for active session state and tasks.
+- **Questions Are Inquiries, Not Edits:** Answer questions and propose actions before making changes; do not execute edits on questions alone.
+- **Strict Scope Control:** Do not refactor code outside the defined scope of the instruction without explicit user permission.
+- **Selective Verification:** When changes are strictly limited to comments or documentation, running builds and unit tests is unnecessary.
 
 ---
 

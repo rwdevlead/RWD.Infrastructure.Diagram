@@ -38,7 +38,7 @@ Configuration is managed via environment variables passed into the container or 
 * `ASPNETCORE_ENVIRONMENT`: Set to `Development` or `Production`.
 
 ## 7. Running the Project
-The application includes a root [Makefile](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/Makefile) for easy operations.
+The application includes a root [Makefile](Makefile) for easy operations.
 
 ### Production (Docker Single-Container)
 To build and start the unified container:
@@ -80,7 +80,7 @@ cd src/Frontend && npm run build
 ```
 
 ## 10. Deployment
-The application builds a single multi-stage image defined in the root [Dockerfile](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/Dockerfile).
+The application builds a single multi-stage image defined in the root [Dockerfile](Dockerfile).
 * **Stage 1**: Compiles the React frontend using Node and outputs static files to `/src/Frontend/dist`.
 * **Stage 2**: REST API dependencies are restored, built, and published into `/app/publish`.
 * **Stage 3 (Final)**: Copies the published backend API and copies the React assets directly into `./wwwroot` to be served by the .NET hosting engine.
@@ -91,7 +91,7 @@ The application builds a single multi-stage image defined in the root [Dockerfil
 ├── Makefile
 ├── Dockerfile
 ├── docker-compose.yml
-├── instructions/             # Project guidelines and ai-context logs
+├── .agents/                  # Project AI standards, memory, skills, and templates
 ├── src/
 │   ├── Backend/
 │   │   ├── RWD.Infrastructure.Diagram.Core/           # Entities & interfaces
@@ -102,10 +102,10 @@ The application builds a single multi-stage image defined in the root [Dockerfil
 ```
 
 ## 12. Troubleshooting
-* **Swagger Load Exceptions**: Ensure `Swashbuckle.AspNetCore` is pinned to `6.6.2` and no duplicate `Microsoft.AspNetCore.OpenApi` packages are declared in [RWD.Infrastructure.Diagram.Api.csproj](file:///Users/ka8kgj/Documents/Source/RWD.Infrastructure.Diagram/src/Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj).
+* **Swagger Load Exceptions**: Ensure `Swashbuckle.AspNetCore` is pinned to `6.6.2` and no duplicate `Microsoft.AspNetCore.OpenApi` packages are declared in [RWD.Infrastructure.Diagram.Api.csproj](src/Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj).
 * **SQLite Write Permissions**: Verify the Docker host maps the `./data` volume with correct write permissions for the container process.
 
 ## 13. Contributing
 1. Create a descriptive feature branch.
-2. Maintain documentation changes in `ai-context.md` and project readme instructions.
+2. Maintain documentation changes in `.agents/memory/` (`AI_HANDOFF.md`, `PROJECT_CONTEXT.md`) and project README instructions.
 3. Verify the frontend and backend build pipelines succeed with zero errors.
