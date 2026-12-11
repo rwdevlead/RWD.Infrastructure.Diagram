@@ -42,7 +42,7 @@ This file defines the project instructions, conventions, and operational workflo
 ## 4. Working Principles & Standards
 
 All agents must follow the standards located in `.agents/standards/`:
-- **Git & PR Standards:** Refer to [.agents/standards/git-and-pr-standards.md](.agents/standards/git-and-pr-standards.md). Branch protection prohibits direct commits to `main`. Follow Conventional Commits, provide squash-merge commit logs, and prepare PRs via git with server-side completion.
+- **Git & PR Standards:** Refer to [.agents/standards/git-and-pr-standards.md](.agents/standards/git-and-pr-standards.md). Branch protection prohibits direct commits to `main`. Follow Conventional Commits, provide squash-merge commit logs, and create/prepare PRs via `gh` (or git fallback) with server-side completion.
 - **Workflow Standards:** Refer to [.agents/standards/workflow-standards.md](.agents/standards/workflow-standards.md). Follow the 5-phase SDLC (`Orient` -> `Plan` -> `Execute` -> `Verify` -> `Hand Off`).
 - **Coding Standards:** Refer to [.agents/standards/coding-standards.md](.agents/standards/coding-standards.md). Maintain Clean Architecture / DDD-lite patterns and repository abstractions. No microservices or CQRS.
 - **Documentation Standards:** Refer to [.agents/standards/documentation-standards.md](.agents/standards/documentation-standards.md) and [.agents/standards/code-documentation-standards.md](.agents/standards/code-documentation-standards.md). Public C# members require XML doc comments (`/// <summary>`). Write clear, plain-language comments.
