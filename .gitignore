@@ -1,0 +1,143 @@
+# =========================
+# Local Notes
+# =========================
+prompts/
+
+# =========================
+# SQLite & Local Data
+# =========================
+data/
+*.db
+!seed.db
+*.db3
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.db-journal
+
+# SQLite temporary files
+*.tmp
+*~
+
+# =========================
+# .NET API
+# =========================
+
+# Build output
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+wwwroot/
+*.cache
+
+# Platform builds
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Logs
+[Ll]og/
+[Ll]ogs/
+*.binlog
+[Bb]uild[Ll]og.*
+
+# Test results & coverage
+[Tt]est[Rr]esult*/
+TestResults/
+CodeCoverage/
+*.coverage
+*.coveragexml
+TestResult.xml
+nunit-*.xml
+*.VisualState.xml
+
+# Legacy .NET files
+project.lock.json
+project.fragment.lock.json
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Visual Studio / Rider / Local Config
+.vs/
+*.user
+*.userprefs
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.*.local.json
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# =========================
+# React / Vite
+# =========================
+
+# Dependencies
+
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+
+dist/
+dist-ssr/
+build/
+out/
+.vite/
+.vitest/
+*.tsbuildinfo
+*.local
+
+# Coverage
+
+coverage/
+
+# Logs
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# =========================
+# Environment Files
+# =========================
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =========================
+# IDEs
+# =========================
+
+.vscode/
+!.vscode/extensions.json
+
+.idea/
+
+.ntvs
+*.njsproj
+*.sw?
+
+# =========================
+# Operating System Files
+# =========================
+
+.DS_Store
+._*
+Thumbs.db

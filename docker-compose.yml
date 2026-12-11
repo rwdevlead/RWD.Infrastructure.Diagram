@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=sqlite:///data/homelab-hub.db
+      - ASPNETCORE_ENVIRONMENT=Production
+    volumes:
+      - ./data:/data

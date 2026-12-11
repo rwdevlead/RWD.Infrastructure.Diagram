@@ -1,2 +1,111 @@
-# RWD.Infrastructure.Diagram
-Network Utility for Infrastructure - Managed by Terraform
+# RWD Infrastructure Diagram
+
+A lightweight, self-hosted infrastructure documentation and topology visualization platform designed for homelabs and small networks.
+
+---
+
+## 1. Project Overview
+RWD Infrastructure Diagram provides an interactive inventory database and network visualization dashboard. It allows users to document physical hardware hosts, virtual machines, containerized applications, storage pools, network shares, and custom subnets. It generates a live, editable Cytoscape network diagram map representing these relationships.
+
+## 2. Purpose and Goals
+* **Automated & Interactive Visualization**: Keep track of running VMs, storage pools, and subnet VLAN associations on an interactive map.
+* **Unified SPA Server**: Serve the React web UI and .NET 10 Web API together inside a single, low-overhead container.
+* **Clean Architecture**: Decouple domain models, generic persistence interfaces, and controllers for future extensibility.
+* **Local Persistence**: Rely on SQLite for minimal configuration and zero external database management.
+
+## 3. Architecture Overview
+The application is designed using Clean Architecture principles:
+* **Core**: Houses domain models (`Hardware`, `VirtualMachine`, `App`, `StoragePool`, `NetworkShare`, `Network`, `Document`, `MapLayout`) and generic unit of work/repository interfaces.
+* **Infrastructure**: Implements Entity Framework Core repositories for SQLite data access and schemas migrations.
+* **Api**: Exposes Minimal API endpoints (routing CRUD commands, exports, imports, and topology layouts) and serves the compiled React SPA static assets from `wwwroot`.
+* **Frontend**: React application built with TypeScript, Vite, Zustand, and Cytoscape.js.
+
+## 4. Prerequisites
+* **Docker Desktop** (or **OrbStack** / **Colima**) for containerized deployments.
+* **.NET 10 SDK** (for local backend development).
+* **Node.js 20** & **npm** (for local frontend development).
+
+## 5. Installation
+Clone the repository:
+```bash
+git clone https://github.com/rwdevlead/RWD.Infrastructure.Diagram.git
+cd RWD.Infrastructure.Diagram
+```
+
+## 6. Configuration
+Configuration is managed via environment variables passed into the container or backend runtime:
+* `DATABASE_URL`: Connection string. Defaults to `sqlite:///data/homelab-hub.db` or standard `Data Source=/data/homelab-hub.db`.
+* `ASPNETCORE_ENVIRONMENT`: Set to `Development` or `Production`.
+
+## 7. Running the Project
+The application includes a root [Makefile](Makefile) for easy operations.
+
+### Production (Docker Single-Container)
+To build and start the unified container:
+```bash
+# Build the unified container
+make docker-build
+
+# Start the application in the background
+make docker-up
+
+# Stop the container
+make docker-down
+```
+Once started, open your browser and navigate to **`http://localhost:8080`**.
+
+### Local Development
+To run both backend and frontend servers in development mode:
+```bash
+# Start backend API (runs on http://localhost:5000)
+make run-backend
+
+# Start frontend dev server (runs on http://localhost:3000)
+make run-frontend
+```
+
+## 8. Development Workflow
+1. Make backend changes under the `src/Backend` solution.
+2. Make frontend changes under `src/Frontend/src`.
+3. Verify both projects build locally prior to committing code.
+
+## 9. Testing
+Validate compilation and static analysis before building Docker artifacts:
+```bash
+# Run dotnet compilation checks
+dotnet build RWD.Infrastructure.Diagram.sln
+
+# Run frontend TypeScript and compiler checks
+cd src/Frontend && npm run build
+```
+
+## 10. Deployment
+The application builds a single multi-stage image defined in the root [Dockerfile](Dockerfile).
+* **Stage 1**: Compiles the React frontend using Node and outputs static files to `/src/Frontend/dist`.
+* **Stage 2**: REST API dependencies are restored, built, and published into `/app/publish`.
+* **Stage 3 (Final)**: Copies the published backend API and copies the React assets directly into `./wwwroot` to be served by the .NET hosting engine.
+
+## 11. Repository Structure
+```
+├── RWD.Infrastructure.Diagram.sln
+├── Makefile
+├── Dockerfile
+├── docker-compose.yml
+├── .agents/                  # Project AI standards, memory, skills, and templates
+├── src/
+│   ├── Backend/
+│   │   ├── RWD.Infrastructure.Diagram.Core/           # Entities & interfaces
+│   │   ├── RWD.Infrastructure.Diagram.Infrastructure/ # DB context & repository implementations
+│   │   └── RWD.Infrastructure.Diagram.Api/            # Minimal API controllers & Program.cs
+│   └── Frontend/                                      # React web application
+└── data/                                              # Default directory for host SQLite files
+```
+
+## 12. Troubleshooting
+* **Swagger Load Exceptions**: Ensure `Swashbuckle.AspNetCore` is pinned to `6.6.2` and no duplicate `Microsoft.AspNetCore.OpenApi` packages are declared in [RWD.Infrastructure.Diagram.Api.csproj](src/Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj).
+* **SQLite Write Permissions**: Verify the Docker host maps the `./data` volume with correct write permissions for the container process.
+
+## 13. Contributing
+1. Create a descriptive feature branch.
+2. Maintain documentation changes in `.agents/memory/` (`AI_HANDOFF.md`, `PROJECT_CONTEXT.md`) and project README instructions.
+3. Verify the frontend and backend build pipelines succeed with zero errors.
