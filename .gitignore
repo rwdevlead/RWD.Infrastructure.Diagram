@@ -4,8 +4,9 @@
 prompts/
 
 # =========================
-# SQLite
+# SQLite & Local Data
 # =========================
+data/
 *.db
 !seed.db
 *.db3
@@ -13,6 +14,7 @@ prompts/
 *.sqlite3
 *.db-shm
 *.db-wal
+*.db-journal
 
 # SQLite temporary files
 *.tmp
@@ -31,6 +33,8 @@ prompts/
 [Oo]bj/
 artifacts/
 publish/
+wwwroot/
+*.cache
 
 # Platform builds
 x64/
@@ -63,12 +67,14 @@ project.fragment.lock.json
 *.nupkg
 *.snupkg
 
-# Visual Studio
+# Visual Studio / Rider / Local Config
 .vs/
 *.user
+*.userprefs
 *.suo
 *.userosscache
 *.sln.docstates
+appsettings.*.local.json
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
@@ -86,9 +92,13 @@ node_modules/
 # Build output
 
 dist/
+dist-ssr/
 build/
 out/
 .vite/
+.vitest/
+*.tsbuildinfo
+*.local
 
 # Coverage
 
@@ -130,4 +140,5 @@ lerna-debug.log*
 # =========================
 
 .DS_Store
+._*
 Thumbs.db
