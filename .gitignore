@@ -45,18 +45,17 @@ x86/
 # Logs
 [Ll]og/
 [Ll]ogs/
-.binlog
-[Bb]uild[Ll]og.
+*.binlog
+[Bb]uild[Ll]og.*
 
 # Test results & coverage
 [Tt]est[Rr]esult*/
 TestResults/
 CodeCoverage/
-coverage/
 *.coverage
-.coveragexml
+*.coveragexml
 TestResult.xml
-nunit-.xml
+nunit-*.xml
 *.VisualState.xml
 
 # Legacy .NET files
