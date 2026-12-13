@@ -6,34 +6,29 @@ using RWD.Infrastructure.Diagram.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 
 // ---------------------------------------------------------------------------
-// Connection String — supports Flask-style sqlite:/// prefix and raw paths
+// Connection String — supports sqlite:/// URIs, raw paths, and share-safe defaults
 // ---------------------------------------------------------------------------
-var databaseUrl = builder.Configuration["DATABASE_URL"] ?? "sqlite:///data/homelab-hub.db";
-var connectionString = databaseUrl;
-if (databaseUrl.StartsWith("sqlite:///"))
-{
-    connectionString = $"Data Source={databaseUrl.Substring(10)}";
-}
-else if (!databaseUrl.Contains("Data Source=") && !databaseUrl.Contains("Filename="))
-{
-    connectionString = $"Data Source={databaseUrl}";
-}
+var poolingConfig = builder.Configuration["DATABASE_POOLING"];
+bool? pooling = bool.TryParse(poolingConfig, out var parsedPooling) ? parsedPooling : null;
+var busyTimeoutMs = int.TryParse(builder.Configuration["DATABASE_BUSY_TIMEOUT_MS"], out var parsedTimeout)
+    ? parsedTimeout
+    : SqliteConnectionHelper.DefaultBusyTimeoutMs;
+var journalModeSql = SqliteConnectionHelper.GetJournalModePragmaSql(builder.Configuration["DATABASE_JOURNAL_MODE"]);
 
-// Ensure the directory for the SQLite file exists
-var csBuilder = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(connectionString);
-var dbPath = csBuilder.DataSource;
-if (!string.IsNullOrEmpty(dbPath) && dbPath != ":memory:")
-{
-    var dbDirectory = Path.GetDirectoryName(dbPath);
-    if (!string.IsNullOrEmpty(dbDirectory) && !Directory.Exists(dbDirectory))
-        Directory.CreateDirectory(dbDirectory);
-}
+var connectionString = SqliteConnectionHelper.ResolveConnectionString(
+    builder.Configuration["DATABASE_URL"],
+    isDevelopment: builder.Environment.IsDevelopment(),
+    pooling: pooling);
+
+SqliteConnectionHelper.EnsureDatabaseDirectoryExists(connectionString);
 
 // ---------------------------------------------------------------------------
 // Services
 // ---------------------------------------------------------------------------
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(connectionString));
+builder.Services.AddSingleton(new SqlitePragmaInterceptor(busyTimeoutMs));
+builder.Services.AddDbContext<AppDbContext>((sp, options) =>
+    options.UseSqlite(connectionString)
+           .AddInterceptors(sp.GetRequiredService<SqlitePragmaInterceptor>()));
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -63,6 +58,7 @@ using (var scope = app.Services.CreateScope())
     {
         var ctx = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         ctx.Database.Migrate();
+        ctx.Database.ExecuteSqlRaw(journalModeSql);
     }
     catch (Exception ex)
     {
