@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { NetworkRequest, Network } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 // Tailored HSL colour swatches for the colour picker
 const PRESET_COLORS = [
@@ -73,8 +74,8 @@ const Networks: React.FC = () => {
       }
       await fetchNetworks();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -83,7 +84,7 @@ const Networks: React.FC = () => {
   const handleDelete = async (id: number, name: string) => {
     if (window.confirm(`Delete network "${name}"? This will also remove all member associations.`)) {
       try { await apiService.deleteNetwork(id); await fetchNetworks(); }
-      catch (err: any) { alert(err.message || 'Failed to delete.'); }
+      catch (err: unknown) { alert(getErrorMessage(err, 'Failed to delete.')); }
     }
   };
 

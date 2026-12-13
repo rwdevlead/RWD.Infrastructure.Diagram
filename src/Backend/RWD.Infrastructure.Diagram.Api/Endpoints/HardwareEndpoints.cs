@@ -1,8 +1,6 @@
-using Microsoft.EntityFrameworkCore;
 using RWD.Infrastructure.Diagram.Api.Dtos;
 using RWD.Infrastructure.Diagram.Core.Domain.Entities;
 using RWD.Infrastructure.Diagram.Core.Domain.Interfaces;
-using RWD.Infrastructure.Diagram.Infrastructure.Persistence;
 
 namespace RWD.Infrastructure.Diagram.Api.Endpoints;
 

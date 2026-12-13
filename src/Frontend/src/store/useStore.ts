@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { apiService } from '../api/client';
+import { getErrorMessage } from '../utils/errors';
 import {
   Hardware, VirtualMachine, App, Storage, NetworkShare, Network, NetworkMember, Document
 } from '../api/types';
@@ -59,8 +60,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getHardwareList();
       set({ hardware: data });
-    } catch (err: any) {
-      get().setError('hardware', err.message || 'Failed to fetch hardware');
+    } catch (err: unknown) {
+      get().setError('hardware', getErrorMessage(err, 'Failed to fetch hardware'));
     } finally {
       get().setLoading('hardware', false);
     }
@@ -72,8 +73,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getVMList();
       set({ vms: data });
-    } catch (err: any) {
-      get().setError('vms', err.message || 'Failed to fetch VMs');
+    } catch (err: unknown) {
+      get().setError('vms', getErrorMessage(err, 'Failed to fetch VMs'));
     } finally {
       get().setLoading('vms', false);
     }
@@ -85,8 +86,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getAppList();
       set({ apps: data });
-    } catch (err: any) {
-      get().setError('apps', err.message || 'Failed to fetch applications');
+    } catch (err: unknown) {
+      get().setError('apps', getErrorMessage(err, 'Failed to fetch applications'));
     } finally {
       get().setLoading('apps', false);
     }
@@ -98,8 +99,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getStorageList();
       set({ storage: data });
-    } catch (err: any) {
-      get().setError('storage', err.message || 'Failed to fetch storage');
+    } catch (err: unknown) {
+      get().setError('storage', getErrorMessage(err, 'Failed to fetch storage'));
     } finally {
       get().setLoading('storage', false);
     }
@@ -111,8 +112,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getShareList();
       set({ shares: data });
-    } catch (err: any) {
-      get().setError('shares', err.message || 'Failed to fetch network shares');
+    } catch (err: unknown) {
+      get().setError('shares', getErrorMessage(err, 'Failed to fetch network shares'));
     } finally {
       get().setLoading('shares', false);
     }
@@ -124,8 +125,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getNetworkList();
       set({ networks: data });
-    } catch (err: any) {
-      get().setError('networks', err.message || 'Failed to fetch networks');
+    } catch (err: unknown) {
+      get().setError('networks', getErrorMessage(err, 'Failed to fetch networks'));
     } finally {
       get().setLoading('networks', false);
     }
@@ -137,8 +138,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getNetworkMemberList();
       set({ networkMembers: data });
-    } catch (err: any) {
-      get().setError('networkMembers', err.message || 'Failed to fetch network members');
+    } catch (err: unknown) {
+      get().setError('networkMembers', getErrorMessage(err, 'Failed to fetch network members'));
     } finally {
       get().setLoading('networkMembers', false);
     }
@@ -150,8 +151,8 @@ export const useStore = create<StoreState>((set, get) => ({
     try {
       const data = await apiService.getDocumentList();
       set({ documents: data });
-    } catch (err: any) {
-      get().setError('documents', err.message || 'Failed to fetch documents');
+    } catch (err: unknown) {
+      get().setError('documents', getErrorMessage(err, 'Failed to fetch documents'));
     } finally {
       get().setLoading('documents', false);
     }

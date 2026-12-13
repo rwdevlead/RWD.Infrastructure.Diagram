@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { NetworkShareRequest, NetworkShare } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 const SHARE_TYPES = ['SMB', 'NFS', 'iSCSI', 'CIFS', 'AFP', 'WebDAV', 'Other'];
 
@@ -83,8 +84,8 @@ const NetworkSharesPage: React.FC = () => {
       }
       await fetchShares();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -93,7 +94,7 @@ const NetworkSharesPage: React.FC = () => {
   const handleDelete = async (id: number, name: string) => {
     if (window.confirm(`Delete share "${name}"?`)) {
       try { await apiService.deleteShare(id); await fetchShares(); }
-      catch (err: any) { alert(err.message || 'Failed to delete.'); }
+      catch (err: unknown) { alert(getErrorMessage(err, 'Failed to delete.')); }
     }
   };
 

@@ -20,7 +20,7 @@ const NODE_CONFIG: Record<string, { color: string; shape: string; icon: string }
 // ─────────────────────────────────────────────────
 // Cytoscape base stylesheet
 // ─────────────────────────────────────────────────
-const buildStylesheet = (): any[] => [
+const buildStylesheet = (): Cytoscape.StylesheetJsonBlock[] => [
   {
     selector: 'node',
     style: {
@@ -41,7 +41,7 @@ const buildStylesheet = (): any[] => [
       'shape':             'data(shape)',
       'transition-property':  'border-width, border-color, background-color',
       'transition-duration':  '0.15s',
-    } as any,
+    } as unknown as Cytoscape.Css.Node,
   },
   {
     selector: 'node:selected',
@@ -50,14 +50,14 @@ const buildStylesheet = (): any[] => [
       'border-color':   '#fff',
       'box-shadow-blur':  8,
       'box-shadow-color': '#ffffff55',
-    } as any,
+    } as unknown as Cytoscape.Css.Node,
   },
   {
     selector: 'node:hover',
     style: {
       'border-width':  3,
       'border-color':  '#fff',
-    } as any,
+    } as Cytoscape.Css.Node,
   },
   {
     selector: 'edge',
@@ -81,7 +81,7 @@ const buildStylesheet = (): any[] => [
       'label':             'data(label)',
       'font-size':         '9px',
       'color':             '#9ca3af',
-    } as any,
+    } as unknown as Cytoscape.Css.Edge,
   },
   {
     selector: 'edge:selected',
@@ -281,7 +281,7 @@ const MapPage: React.FC = () => {
       animationDuration: 500,
       ...(mode === 'breadthfirst' ? { directed: true, spacingFactor: 1.4 } : {}),
       ...(mode === 'cose' ? { idealEdgeLength: () => 100, nodeRepulsion: () => 4000 } : {}),
-    } as any).run();
+    } as Cytoscape.LayoutOptions).run();
   };
 
   const toggleFilter = (type: string) => {
@@ -375,7 +375,7 @@ const MapPage: React.FC = () => {
               stylesheet={buildStylesheet()}
               layout={savedLayouts.length > 0
                 ? { name: 'preset' }
-                : { name: 'cose', animate: false, idealEdgeLength: () => 100, nodeRepulsion: () => 4000 } as any
+                : { name: 'cose', animate: false, idealEdgeLength: () => 100, nodeRepulsion: () => 4000 } as Cytoscape.CoseLayoutOptions
               }
               style={{ width: '100%', height: '100%' }}
               cy={handleCyReady}
