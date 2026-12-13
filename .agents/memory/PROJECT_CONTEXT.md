@@ -12,7 +12,7 @@
 
 ## 2. Technical Stack & Dependencies
 - **Core Languages & Frameworks:** C# (.NET 10 Minimal API), TypeScript, React (Vite), Zustand, Vanilla CSS.
-- **Database & Storage:** SQLite via Entity Framework Core (`/data/homelab-hub.db` or `DATABASE_URL`).
+- **Database & Storage:** SQLite via Entity Framework Core (`/data/homelab-hub.db` in production/containers, `data/homelab-hub.db` in Development, configurable via `DATABASE_URL`). Share-safe defaults (`SqliteConnectionHelper`, `SqlitePragmaInterceptor`): `Pooling=false`, `DefaultTimeout=30`, `PRAGMA journal_mode=DELETE`, `PRAGMA busy_timeout=10000`, and `PRAGMA foreign_keys=ON` (overridable via `DATABASE_POOLING`, `DATABASE_JOURNAL_MODE`, `DATABASE_BUSY_TIMEOUT_MS`).
 - **Key Libraries / Infrastructure:**
   - Cytoscape.js & `react-cytoscapejs` (network diagram visualization).
   - Swashbuckle / OpenAPI 6.6.2 (Swagger documentation).
@@ -67,3 +67,4 @@
 - `2026-09-21`: Established comprehensive Test & Quality Suite with .NET 10 xUnit backend tests and Vitest/RTL frontend tests wired to `Makefile`.
 - `2026-12-13`: Migrated AI workflow from copied `.agents/` framework files to the global `rwd-ai-stack` Antigravity plugin, keeping only project-owned `AGENTS.md`, `.agents/memory/*`, `.agents/settings.json`, and `.github/pull_request_template.md`.
 - `2026-12-13`: Completed Work Stream 2 (CI/CD & Publishing): configured Frontend ESLint and fixed lint/type issues, formatted Backend C# code, and added GitHub Actions workflows for CI (`ci.yml`), `release-please` versioning (`release.yml`), and multi-arch GHCR publishing (`publish.yml`).
+- `2026-12-13`: Fixed `sqlite:///` path resolution and added share-safe SQLite defaults (`SqliteConnectionHelper`, `SqlitePragmaInterceptor`) for containerized and network-share database mounts while staying on `.NET 10` LTS.
