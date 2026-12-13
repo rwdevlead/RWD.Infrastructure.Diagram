@@ -24,9 +24,8 @@ This file defines the project instructions, conventions, and operational workflo
 - `test/`: Unit and integration test suites.
 - `Dockerfile` & `docker-compose.yml`: Multi-stage unified container setup.
 - `Makefile`: Orchestration targets for dev runs, builds, tests, and Docker.
-- `.agents/standards/`: Mandatory workflow, coding, git/PR, and documentation standards.
 - `.agents/memory/`: Project long-term context (`PROJECT_CONTEXT.md`) and session handoff (`AI_HANDOFF.md`).
-- `.agents/skills/`: Agent skills (`/commit-cleanup`, `/create-pr`, `/generate-docs`, `/handoff`, `/project-ai-refresh`, `/project-ai-setup`, `/refactor-code`, `/review`).
+- **Shared AI Standards & Skills:** Provided globally by the `rwd-ai-stack` Antigravity plugin (`/commit-cleanup`, `/create-pr`, `/generate-docs`, `/handoff`, `/project-ai-refresh`, `/project-ai-setup`, `/refactor-code`, `/review`).
 
 ---
 
@@ -41,12 +40,12 @@ This file defines the project instructions, conventions, and operational workflo
 
 ## 4. Working Principles & Standards
 
-All agents must follow the standards located in `.agents/standards/`:
-- **Git & PR Standards:** Refer to [.agents/standards/git-and-pr-standards.md](.agents/standards/git-and-pr-standards.md). Branch protection prohibits direct commits to `main`. Follow Conventional Commits, provide squash-merge commit logs, and create/prepare PRs via `gh` (or git fallback) with server-side completion.
-- **Workflow Standards:** Refer to [.agents/standards/workflow-standards.md](.agents/standards/workflow-standards.md). Follow the 5-phase SDLC (`Orient` -> `Plan` -> `Execute` -> `Verify` -> `Hand Off`).
-- **Coding Standards:** Refer to [.agents/standards/coding-standards.md](.agents/standards/coding-standards.md). Maintain Clean Architecture / DDD-lite patterns and repository abstractions. No microservices or CQRS.
-- **Documentation Standards:** Refer to [.agents/standards/documentation-standards.md](.agents/standards/documentation-standards.md) and [.agents/standards/code-documentation-standards.md](.agents/standards/code-documentation-standards.md). Public C# members require XML doc comments (`/// <summary>`). Write clear, plain-language comments.
-- **Memory Policy:** Refer to [.agents/standards/memory-policy.md](.agents/standards/memory-policy.md). Maintain `.agents/memory/PROJECT_CONTEXT.md` for durable facts and `.agents/memory/AI_HANDOFF.md` for active session state and tasks.
+All agents must follow the core standards provided by the `rwd-ai-stack` plugin (`git-and-pr-standards.md`, `workflow-standards.md`, `coding-standards.md`, `documentation-standards.md`, `code-documentation-standards.md`, and `memory-policy.md`):
+- **Git & PR Standards:** Branch protection prohibits direct commits to `main`. Follow Conventional Commits, provide squash-merge commit logs, and create/prepare PRs via `gh` (or git fallback) with server-side completion.
+- **Workflow Standards:** Follow the 5-phase SDLC (`Orient` -> `Plan` -> `Execute` -> `Verify` -> `Hand Off`).
+- **Coding Standards:** Maintain Clean Architecture / DDD-lite patterns (`Core`, `Infrastructure`, `Api`, `Frontend`) and repository abstractions (`IRepository`, `IUnitOfWork`). No microservices or CQRS.
+- **Documentation Standards:** Public C# members require XML doc comments (`/// <summary>`). Write clear, plain-language comments.
+- **Memory Policy:** Maintain `.agents/memory/PROJECT_CONTEXT.md` for durable facts and `.agents/memory/AI_HANDOFF.md` for active session state and tasks.
 - **Questions Are Inquiries, Not Edits:** Answer questions and propose actions before making changes; do not execute edits on questions alone.
 - **Strict Scope Control:** Do not refactor code outside the defined scope of the instruction without explicit user permission.
 - **Selective Verification:** When changes are strictly limited to comments or documentation, running builds and unit tests is unnecessary.
