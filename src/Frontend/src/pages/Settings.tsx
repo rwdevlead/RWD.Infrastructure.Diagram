@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { apiService } from '../api/client';
 import { DatabaseExport } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 const SettingsPage: React.FC = () => {
   const [exporting, setExporting] = useState(false);
@@ -24,8 +25,8 @@ const SettingsPage: React.FC = () => {
       URL.revokeObjectURL(url);
       
       setMessage({ type: 'success', text: 'Backup database exported successfully.' });
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.message || 'Failed to export database.' });
+    } catch (err: unknown) {
+      setMessage({ type: 'error', text: getErrorMessage(err, 'Failed to export database.') });
     } finally {
       setExporting(false);
     }
@@ -49,8 +50,8 @@ const SettingsPage: React.FC = () => {
         const jsonContent = JSON.parse(event.target?.result as string) as DatabaseExport;
         const responseText = await apiService.importInventory(jsonContent);
         setMessage({ type: 'success', text: responseText || 'Backup database imported successfully.' });
-      } catch (err: any) {
-        setMessage({ type: 'error', text: err.message || 'Failed to import backup. Ensure the file is valid JSON.' });
+      } catch (err: unknown) {
+        setMessage({ type: 'error', text: getErrorMessage(err, 'Failed to import backup. Ensure the file is valid JSON.') });
       } finally {
         setImporting(false);
         e.target.value = ''; // Reset file input

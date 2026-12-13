@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { AppRequest, App } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 const Applications: React.FC = () => {
   const { apps, hardware, vms, fetchApps, fetchHardware, fetchVMs, loading, errors } = useStore();
@@ -84,8 +85,8 @@ const Applications: React.FC = () => {
       }
       await fetchApps();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -94,7 +95,7 @@ const Applications: React.FC = () => {
   const handleDelete = async (id: number, name: string) => {
     if (window.confirm(`Delete application "${name}"?`)) {
       try { await apiService.deleteApp(id); await fetchApps(); }
-      catch (err: any) { alert(err.message || 'Failed to delete.'); }
+      catch (err: unknown) { alert(getErrorMessage(err, 'Failed to delete.')); }
     }
   };
 

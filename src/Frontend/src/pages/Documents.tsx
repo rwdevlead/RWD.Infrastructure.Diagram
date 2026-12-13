@@ -3,6 +3,7 @@ import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { DocumentRequest, Document } from '../api/types';
 import ReactMarkdown from 'react-markdown';
+import { getErrorMessage } from '../utils/errors';
 
 const DocumentsPage: React.FC = () => {
   const { documents, fetchDocuments, loading, errors } = useStore();
@@ -68,8 +69,8 @@ const DocumentsPage: React.FC = () => {
       }
       await fetchDocuments();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -81,8 +82,8 @@ const DocumentsPage: React.FC = () => {
         await apiService.deleteDocument(id);
         if (selectedId === id) setSelectedId(null);
         await fetchDocuments();
-      } catch (err: any) {
-        alert(err.message || 'Failed to delete.');
+      } catch (err: unknown) {
+        alert(getErrorMessage(err, 'Failed to delete.'));
       }
     }
   };

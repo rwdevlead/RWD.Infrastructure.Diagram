@@ -5,5 +5,5 @@ namespace RWD.Infrastructure.Diagram.Core.Domain.Interfaces;
 /// </summary>
 public interface IUnitOfWork : IDisposable
 {
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

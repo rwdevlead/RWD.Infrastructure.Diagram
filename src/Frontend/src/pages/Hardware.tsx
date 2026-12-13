@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { HardwareRequest, Hardware } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 const HardwarePage: React.FC = () => {
   const { hardware, fetchHardware, loading, errors } = useStore();
@@ -106,8 +107,8 @@ const HardwarePage: React.FC = () => {
       }
       await fetchHardware();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed. Please try again.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed. Please try again.'));
     } finally {
       setSubmitting(false);
     }
@@ -118,8 +119,8 @@ const HardwarePage: React.FC = () => {
       try {
         await apiService.deleteHardware(id);
         await fetchHardware();
-      } catch (err: any) {
-        alert(err.message || 'Failed to delete hardware.');
+      } catch (err: unknown) {
+        alert(getErrorMessage(err, 'Failed to delete hardware.'));
       }
     }
   };

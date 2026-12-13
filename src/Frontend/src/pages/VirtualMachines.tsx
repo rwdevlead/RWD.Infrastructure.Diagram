@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { VirtualMachineRequest, VirtualMachine } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 const VirtualMachines: React.FC = () => {
   const { vms, hardware, fetchVMs, fetchHardware, loading, errors } = useStore();
@@ -96,8 +97,8 @@ const VirtualMachines: React.FC = () => {
       }
       await fetchVMs();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed. Please try again.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed. Please try again.'));
     } finally {
       setSubmitting(false);
     }
@@ -108,8 +109,8 @@ const VirtualMachines: React.FC = () => {
       try {
         await apiService.deleteVM(id);
         await fetchVMs();
-      } catch (err: any) {
-        alert(err.message || 'Failed to delete VM.');
+      } catch (err: unknown) {
+        alert(getErrorMessage(err, 'Failed to delete VM.'));
       }
     }
   };

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { apiService } from '../api/client';
 import { StorageRequest, Storage } from '../api/types';
+import { getErrorMessage } from '../utils/errors';
 
 const STORAGE_TYPES  = ['ZFS', 'BTRFS', 'Ext4', 'NTFS', 'XFS', 'NFS', 'Other'];
 const RAID_TYPES     = ['None', 'RAID 0', 'RAID 1', 'RAID 5', 'RAID 6', 'RAID 10', 'ZFS RAIDZ1', 'ZFS RAIDZ2', 'ZFS Mirror'];
@@ -73,8 +74,8 @@ const StoragePage: React.FC = () => {
       }
       await fetchStorage();
       closeModal();
-    } catch (err: any) {
-      setFormError(err.message || 'Operation failed.');
+    } catch (err: unknown) {
+      setFormError(getErrorMessage(err, 'Operation failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -83,7 +84,7 @@ const StoragePage: React.FC = () => {
   const handleDelete = async (id: number, name: string) => {
     if (window.confirm(`Delete storage pool "${name}"?`)) {
       try { await apiService.deleteStorage(id); await fetchStorage(); }
-      catch (err: any) { alert(err.message || 'Failed to delete.'); }
+      catch (err: unknown) { alert(getErrorMessage(err, 'Failed to delete.')); }
     }
   };
 

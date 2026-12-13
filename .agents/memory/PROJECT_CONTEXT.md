@@ -66,3 +66,4 @@
 - `2026-09-21`: Migrated AI workflow to RWD.Ai.Stack standards (`.agents/standards/`, `.agents/memory/`, `.agents/skills/`).
 - `2026-09-21`: Established comprehensive Test & Quality Suite with .NET 10 xUnit backend tests and Vitest/RTL frontend tests wired to `Makefile`.
 - `2026-12-13`: Migrated AI workflow from copied `.agents/` framework files to the global `rwd-ai-stack` Antigravity plugin, keeping only project-owned `AGENTS.md`, `.agents/memory/*`, `.agents/settings.json`, and `.github/pull_request_template.md`.
+- `2026-12-13`: Completed Work Stream 2 (CI/CD & Publishing): configured Frontend ESLint and fixed lint/type issues, formatted Backend C# code, and added GitHub Actions workflows for CI (`ci.yml`), `release-please` versioning (`release.yml`), and multi-arch GHCR publishing (`publish.yml`).

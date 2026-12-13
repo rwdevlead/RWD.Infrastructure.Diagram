@@ -23,8 +23,6 @@ const Header: React.FC = () => {
 
   useEffect(() => {
     if (query.trim().length < 2) {
-      setResults([]);
-      setLoading(false);
       return;
     }
 
@@ -44,12 +42,14 @@ const Header: React.FC = () => {
     return () => clearTimeout(timer);
   }, [query]);
 
-  const handleResultClick = (type: string, _id: number) => {
+  const handleResultClick = (type: string) => {
     setShowDropdown(false);
     setQuery('');
+    setResults([]);
+    setLoading(false);
     
     // Map backend type names to route names
-    let route = '';
+    let route: string;
     switch (type.toLowerCase()) {
       case 'hardware':
         route = '/hardware';
@@ -159,7 +159,14 @@ const Header: React.FC = () => {
             placeholder="Search homelab inventory..."
             className="global-search-input"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              const nextQuery = e.target.value;
+              setQuery(nextQuery);
+              if (nextQuery.trim().length < 2) {
+                setResults([]);
+                setLoading(false);
+              }
+            }}
             onFocus={() => setShowDropdown(true)}
           />
           {loading && <div className="spinner" />}
@@ -174,7 +181,7 @@ const Header: React.FC = () => {
                 <div
                   key={`${result.entityType}-${result.id}`}
                   className="search-result-item"
-                  onClick={() => handleResultClick(result.entityType, result.id)}
+                  onClick={() => handleResultClick(result.entityType)}
                 >
                   <div className="result-info">
                     {getEntityIcon(result.entityType)}
