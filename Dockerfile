@@ -35,7 +35,9 @@ RUN dotnet publish "RWD.Infrastructure.Diagram.Api.csproj" -c $BUILD_CONFIGURATI
 
 # Final image
 FROM base AS final
+LABEL org.opencontainers.image.licenses="MIT"
 WORKDIR /app
 COPY --from=publish /app/publish .
 COPY --from=build-frontend /src/Frontend/dist ./wwwroot
+COPY LICENSE /app/LICENSE
 ENTRYPOINT ["dotnet", "RWD.Infrastructure.Diagram.Api.dll"]
