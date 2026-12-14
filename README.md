@@ -109,3 +109,6 @@ The application builds a single multi-stage image defined in the root [Dockerfil
 1. Create a descriptive feature branch.
 2. Maintain documentation changes in `.agents/memory/` (`AI_HANDOFF.md`, `PROJECT_CONTEXT.md`) and project README instructions.
 3. Verify the frontend and backend build pipelines succeed with zero errors.
+
+## 14. License
+This project is licensed under the [MIT License](LICENSE).
