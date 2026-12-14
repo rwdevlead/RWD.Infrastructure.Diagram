@@ -26,9 +26,25 @@ The application is designed using Clean Architecture principles:
 * **Node.js 20** & **npm** (for local frontend development).
 
 ## 5. Installation
+
+### Pre-Built Container (GHCR)
+Pull and run the multi-arch container image (`linux/amd64`, `linux/arm64`) without cloning the repository:
+```bash
+docker run -d \
+  --name infradraw \
+  -p 8080:8080 \
+  -e DATABASE_URL=sqlite:///data/homelab-hub.db \
+  -e ASPNETCORE_ENVIRONMENT=Production \
+  -v "$(pwd)/data:/data" \
+  --restart unless-stopped \
+  ghcr.io/realworlddevelopers/rwd.infrastructure.diagram:latest
+```
+See the full [Installation Guide](docs/installation.md) for Docker Compose, upgrades, and TLS options.
+
+### From Source
 Clone the repository:
 ```bash
-git clone https://github.com/rwdevlead/RWD.Infrastructure.Diagram.git
+git clone https://github.com/realworlddevelopers/RWD.Infrastructure.Diagram.git
 cd RWD.Infrastructure.Diagram
 ```
 
@@ -81,8 +97,11 @@ make run-frontend
 3. Verify both projects build locally prior to committing code.
 
 ## 9. Testing
-Validate compilation and static analysis before building Docker artifacts:
+Validate builds and run the test suites before committing or building Docker artifacts:
 ```bash
+# Run backend (xUnit) and frontend (Vitest) test suites
+make test
+
 # Run dotnet compilation checks
 dotnet build RWD.Infrastructure.Diagram.sln
 
@@ -116,10 +135,13 @@ The application builds a single multi-stage image defined in the root [Dockerfil
 * **Swagger Load Exceptions**: Ensure `Swashbuckle.AspNetCore` is pinned to `6.6.2` and no duplicate `Microsoft.AspNetCore.OpenApi` packages are declared in [RWD.Infrastructure.Diagram.Api.csproj](src/Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj).
 * **SQLite Write Permissions**: Verify the Docker host maps the `./data` volume with correct write permissions for the container process.
 
-## 13. Contributing
-1. Create a descriptive feature branch.
-2. Maintain documentation changes in `.agents/memory/` (`AI_HANDOFF.md`, `PROJECT_CONTEXT.md`) and project README instructions.
-3. Verify the frontend and backend build pipelines succeed with zero errors.
+## 13. Contributing & Community
+Contributions are welcome! Please review the following before opening an issue or pull request:
+* [Contributing Guide](CONTRIBUTING.md) — Local setup, conventions, and PR workflow
+* [Code of Conduct](CODE_OF_CONDUCT.md) — Community standards
+* [Security Policy](SECURITY.md) — Private vulnerability reporting via GitHub Security Advisories
+* [Support](SUPPORT.md) — Where to ask questions and report bugs
+* [Roadmap](ROADMAP.md) — Planned themes and direction
 
 ## 14. License
 This project is licensed under the [MIT License](LICENSE).
