@@ -54,6 +54,17 @@ make docker-down
 ```
 Once started, open your browser and navigate to **`http://localhost:8080`**.
 
+### Optional HTTPS / TLS (Docker)
+HTTP on port `8080` is the zero-config default (ideal when running behind a reverse proxy such as Caddy, Nginx, or Traefik). To terminate TLS directly in the container:
+```bash
+# Generate a local certificate in ./certs (uses mkcert if installed, otherwise self-signed openssl)
+make tls-cert
+
+# Start the container with HTTPS enabled
+make docker-up-tls
+```
+Once started, navigate to **`https://localhost:8081`** (HTTP requests on `8080` will redirect to `8081`). See [docker-compose.tls.yml](docker-compose.tls.yml) to customize certificate paths or switch to a `.pfx` bundle.
+
 ### Local Development
 To run both backend and frontend servers in development mode:
 ```bash
