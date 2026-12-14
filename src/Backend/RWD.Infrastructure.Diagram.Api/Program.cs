@@ -77,7 +77,14 @@ if (app.Environment.IsDevelopment())
     app.UseCors("DevCors");
 }
 
-app.UseHttpsRedirection();
+// Enable HTTPS redirection only when TLS/HTTPS is configured (avoids redirect loops behind HTTP reverse proxies)
+var configuredUrls = Environment.GetEnvironmentVariable("ASPNETCORE_URLS") ?? string.Empty;
+var httpsConfigured = configuredUrls.Contains("https://", StringComparison.OrdinalIgnoreCase)
+    || !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ASPNETCORE_HTTPS_PORT"));
+if (httpsConfigured)
+{
+    app.UseHttpsRedirection();
+}
 
 // Serve index.html as the default file and enable static asset serving for the compiled React frontend
 app.UseDefaultFiles();
