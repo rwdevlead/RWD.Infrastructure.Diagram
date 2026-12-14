@@ -140,6 +140,10 @@ const SettingsPage: React.FC = () => {
               <span style={{ fontSize: '0.95rem', color: 'var(--text-primary)' }}>1.0.0 (Release build)</span>
             </div>
             <div>
+              <span style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)' }}>License</span>
+              <span style={{ fontSize: '0.95rem', color: 'var(--text-primary)' }}>MIT License — © 2026 Real World Developers</span>
+            </div>
+            <div>
               <span style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)' }}>Developer Modes</span>
               <span style={{ fontSize: '0.95rem', color: 'var(--text-primary)' }}>
                 Vite Development Server with Axios proxy middleware support.

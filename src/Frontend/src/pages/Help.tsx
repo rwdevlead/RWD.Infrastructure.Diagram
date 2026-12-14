@@ -122,6 +122,16 @@ const HelpPage: React.FC = () => {
             </ul>
           </div>
 
+          <div className="card">
+            <h3>About & License</h3>
+            <p style={{ color: 'var(--text-secondary)', marginTop: '1rem', lineHeight: 1.6 }}>
+              InfraDraw is licensed under the <strong>MIT License</strong>.
+            </p>
+            <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem', fontSize: '0.9rem' }}>
+              © 2026 Real World Developers
+            </p>
+          </div>
+
         </div>
 
       </div>
