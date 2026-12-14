@@ -135,7 +135,7 @@ const Sidebar: React.FC = () => {
 
       <div className="sidebar-footer">
         <div>InfraDraw v1.0.0</div>
-        <div>Active Environment</div>
+        <div>© 2026 Real World Developers · MIT</div>
       </div>
     </aside>
   );
