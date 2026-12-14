@@ -4,7 +4,7 @@
 Deliver CI/CD & publishing workflows, open-source contributor readiness, community documentation, and release verification for InfraDraw, while keeping project AI guidance aligned with the `rwd-ai-stack` plugin.
 
 ## Current Status
-On branch `feat/optional-tls` (branched from `main` at `e6a1b90`) with optional HTTPS/TLS support (`docker-compose.tls.yml`, `.gitignore`, `Makefile`, `README.md`, `Program.cs`) ready to commit. Backend target remains `.NET 10` LTS. Backend build (`0` warnings/errors), `dotnet format --verify-no-changes`, all `21` backend unit tests (`DOTNET_ROLL_FORWARD=Major`), all `4` frontend tests, `docker compose -f docker-compose.yml -f docker-compose.tls.yml config --quiet`, and browser trust for `https://localhost:8081` via `mkcert` passed.
+On `main` at `53c016b` (PR #23 `feat/optional-tls` merged). Enabled GitHub Actions PR creation (`can_approve_pull_request_reviews: true`), unblocking `release-please`—PR #24 (`chore(main): release 1.0.0`) is open on GitHub and will remain open until after the repository transfer. Backend target remains `.NET 10` LTS.
 
 ## Active Tasks
 | Task | Status | Notes |
@@ -39,7 +39,8 @@ On branch `feat/optional-tls` (branched from `main` at `e6a1b90`) with optional 
 - Fixed `sqlite:///` URI path resolution (`sqlite:///data/homelab-hub.db` → `/data/homelab-hub.db`) and added share-safe SQLite defaults (`SqliteConnectionHelper`, `SqlitePragmaInterceptor`, and `SqliteConnectionHelperTests`) and merged via PR #20 (`639bee1`); decided to keep target framework on `.NET 10` LTS.
 - Added MIT `LICENSE` (`Real World Developers`), updated `src/Frontend/package.json`, `README.md`, and `Dockerfile` (OCI license label + `/app/LICENSE`) and merged via PR #21 (`03441e0`).
 - Added MIT copyright/license notices to `Settings.tsx`, `Sidebar.tsx`, and `Help.tsx`, and added `http://localhost:8080` output to `make docker-up`; merged via PR #22 (`e6a1b90`).
-- Implemented optional HTTPS/TLS on branch `feat/optional-tls`: created `docker-compose.tls.yml` (port `8081` + PEM cert mount), gitignored `certs/`, guarded `app.UseHttpsRedirection()` in `Program.cs` when HTTPS is configured, added `tls-cert` (`mkcert` preferred, `openssl` fallback) and `docker-up-tls` to `Makefile`, and documented TLS usage in `README.md`.
+- Implemented optional HTTPS/TLS on branch `feat/optional-tls` (verified `https://localhost:8081` browser trust via `mkcert -install`) and merged via PR #23 (`53c016b`).
+- Enabled GitHub Actions PR creation (`can_approve_pull_request_reviews: true`) and re-ran `release-please`, opening PR #24 (`chore(main): release 1.0.0`).
 
 ## Immediate Next Action
-Commit `feat/optional-tls` and run `/create-pr` to open a PR against `main`. Afterward, transfer the repository to `realworlddevelopers` on GitHub (and update local git remote) to begin **Work Stream 3** and **Work Stream 5**.
+Transfer the repository to `realworlddevelopers` on GitHub (and update local git remote), keeping Release Please PR #24 open during the transfer. Then begin **Work Stream 3** and **Work Stream 5** before merging PR #24 to publish `1.0.0`.
