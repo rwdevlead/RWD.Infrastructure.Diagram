@@ -112,3 +112,8 @@ app.MapInventoryEndpoints();
 app.MapFallbackToFile("index.html");
 
 app.Run();
+
+/// <summary>
+/// Application entry point exposed for <c>WebApplicationFactory</c> integration tests.
+/// </summary>
+public partial class Program { }

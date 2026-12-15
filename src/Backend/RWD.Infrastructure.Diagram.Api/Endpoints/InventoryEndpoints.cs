@@ -98,36 +98,49 @@ public static class InventoryEndpoints
         .WithSummary("Export entire database as JSON");
 
         // POST /api/inventory/import
-        group.MapPost("/import", async (DatabaseExport import, AppDbContext db, CancellationToken ct) =>
+        group.MapPost("/import", async (DatabaseExport import, AppDbContext db, ILoggerFactory loggerFactory, CancellationToken ct) =>
         {
-            // Wipe existing data then re-insert, preserving IDs for relational integrity
-            db.Relationships.RemoveRange(db.Relationships);
-            db.MapLayouts.RemoveRange(db.MapLayouts);
-            db.NetworkMembers.RemoveRange(db.NetworkMembers);
-            db.NetworkShares.RemoveRange(db.NetworkShares);
-            db.Documents.RemoveRange(db.Documents);
-            db.StoragePools.RemoveRange(db.StoragePools);
-            db.Apps.RemoveRange(db.Apps);
-            db.VirtualMachines.RemoveRange(db.VirtualMachines);
-            db.Networks.RemoveRange(db.Networks);
-            db.Hardwares.RemoveRange(db.Hardwares);
-            await db.SaveChangesAsync(ct);
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
 
-            // Re-insert using the imported data
-            if (import.Hardware?.Any() == true) db.Hardwares.AddRange(import.Hardware);
-            if (import.VirtualMachines?.Any() == true) db.VirtualMachines.AddRange(import.VirtualMachines);
-            if (import.Apps?.Any() == true) db.Apps.AddRange(import.Apps);
-            if (import.StoragePools?.Any() == true) db.StoragePools.AddRange(import.StoragePools);
-            if (import.Networks?.Any() == true) db.Networks.AddRange(import.Networks);
-            if (import.NetworkShares?.Any() == true) db.NetworkShares.AddRange(import.NetworkShares);
-            if (import.NetworkMembers?.Any() == true) db.NetworkMembers.AddRange(import.NetworkMembers);
-            if (import.Relationships?.Any() == true) db.Relationships.AddRange(import.Relationships);
-            if (import.MapLayouts?.Any() == true) db.MapLayouts.AddRange(import.MapLayouts);
-            if (import.Documents?.Any() == true) db.Documents.AddRange(import.Documents);
+            try
+            {
+                // Wipe existing data then re-insert, preserving IDs for relational integrity
+                db.Relationships.RemoveRange(db.Relationships);
+                db.MapLayouts.RemoveRange(db.MapLayouts);
+                db.NetworkMembers.RemoveRange(db.NetworkMembers);
+                db.NetworkShares.RemoveRange(db.NetworkShares);
+                db.Documents.RemoveRange(db.Documents);
+                db.StoragePools.RemoveRange(db.StoragePools);
+                db.Apps.RemoveRange(db.Apps);
+                db.VirtualMachines.RemoveRange(db.VirtualMachines);
+                db.Networks.RemoveRange(db.Networks);
+                db.Hardwares.RemoveRange(db.Hardwares);
+                await db.SaveChangesAsync(ct);
 
-            await db.SaveChangesAsync(ct);
+                // Re-insert using the imported data
+                if (import.Hardware?.Any() == true) db.Hardwares.AddRange(import.Hardware);
+                if (import.VirtualMachines?.Any() == true) db.VirtualMachines.AddRange(import.VirtualMachines);
+                if (import.Apps?.Any() == true) db.Apps.AddRange(import.Apps);
+                if (import.StoragePools?.Any() == true) db.StoragePools.AddRange(import.StoragePools);
+                if (import.Networks?.Any() == true) db.Networks.AddRange(import.Networks);
+                if (import.NetworkShares?.Any() == true) db.NetworkShares.AddRange(import.NetworkShares);
+                if (import.NetworkMembers?.Any() == true) db.NetworkMembers.AddRange(import.NetworkMembers);
+                if (import.Relationships?.Any() == true) db.Relationships.AddRange(import.Relationships);
+                if (import.MapLayouts?.Any() == true) db.MapLayouts.AddRange(import.MapLayouts);
+                if (import.Documents?.Any() == true) db.Documents.AddRange(import.Documents);
 
-            return Results.Ok(ApiResponse<string>.Ok("Import completed successfully."));
+                await db.SaveChangesAsync(ct);
+                await transaction.CommitAsync(ct);
+
+                return Results.Ok(ApiResponse<string>.Ok("Import completed successfully."));
+            }
+            catch (DbUpdateException ex)
+            {
+                await transaction.RollbackAsync(CancellationToken.None);
+                var logger = loggerFactory.CreateLogger("InventoryEndpoints");
+                logger.LogWarning(ex, "Database import failed; transaction rolled back.");
+                return Results.BadRequest(ApiResponse<string>.Fail("Import failed due to invalid or conflicting data; existing data was preserved."));
+            }
         })
         .WithSummary("Import entire database from a JSON export file");
 
