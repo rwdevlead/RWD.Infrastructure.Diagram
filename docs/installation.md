@@ -101,4 +101,5 @@ Open **`https://localhost:8081`**. See [docker-compose.tls.yml](../docker-compos
 ## Troubleshooting & Support
 
 - Ensure the host `./data` directory is writable by the container process.
+- To run the container as a non-root user, set `user: "${UID:-1000}:${GID:-1000}"` in `docker-compose.yml` (or pass `--user "$(id -u):$(id -g)"` to `docker run`) and ensure `./data` and any mounted TLS certificates are accessible to that UID/GID.
 - See [README.md](../README.md) for local development setup and [SUPPORT.md](../SUPPORT.md) if you need help.

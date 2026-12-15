@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
+    # Optional: run as a non-root host user (ensure ./data and ./certs are readable/writable by this UID/GID)
+    # user: "${UID:-1000}:${GID:-1000}"
     environment:
       - DATABASE_URL=sqlite:///data/homelab-hub.db
       - ASPNETCORE_ENVIRONMENT=Production

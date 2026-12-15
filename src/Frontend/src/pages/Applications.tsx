@@ -111,6 +111,15 @@ const Applications: React.FC = () => {
     return 'Standalone';
   };
 
+  const isSafeHttpUrl = (value: string): boolean => {
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  };
+
   const filtered = apps.filter(a =>
     a.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     (a.description ?? '').toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -207,9 +216,13 @@ const Applications: React.FC = () => {
                   <td><span className="badge badge-info">{hostLabel(app)}</span></td>
                   <td>
                     {app.url ? (
-                      <a href={app.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-                        {app.url}
-                      </a>
+                      isSafeHttpUrl(app.url) ? (
+                        <a href={app.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
+                          {app.url}
+                        </a>
+                      ) : (
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>{app.url}</span>
+                      )
                     ) : (
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
                         {app.ipAddress ? `${app.ipAddress}${app.port ? `:${app.port}` : ''}` : '—'}
