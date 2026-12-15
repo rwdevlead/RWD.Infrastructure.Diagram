@@ -19,6 +19,8 @@ Repository transferred to `RealWorldDevelopers/RWD.Infrastructure.Diagram`, `v1.
 | **Legacy file cleanup** | Complete | Removed `project-notes/` and duplicate root `settings.json` via PR #28 (`19e24e6`). |
 | **Post-`1.0.0`: Transactional `/api/inventory/import` & API integration tests** | Pending | Identified in `/review`: wrap `POST /api/inventory/import` in a DB transaction and add `WebApplicationFactory` integration tests. |
 | **Run release & test/debug deployment** | Pending | Run release workflow and test/debug container deployment end-to-end. |
+| **Roadmap: Reverse-proxy deployment examples** | Pending | Add Caddy, Nginx, and Traefik examples (`ROADMAP.md`). |
+| **Roadmap: Export/import ergonomics & diagram filtering/presets** | Pending | Schema validation on import, diagram filtering/grouping, and layout presets (`ROADMAP.md`). |
 
 ## Recent Progress
 - Updated local git `origin` to `git@github.com:RealWorldDevelopers/RWD.Infrastructure.Diagram.git` and confirmed PR #26 (`docs/open-source-readiness`) merged.
@@ -28,6 +30,7 @@ Repository transferred to `RealWorldDevelopers/RWD.Infrastructure.Diagram`, `v1.
 - Installed `.NET 10.0` SDK side-by-side with `.NET 11.0.100` locally and verified `make test` passes (21 backend + 4 frontend tests).
 - Removed `project-notes/` and duplicate root `settings.json` via PR #28 (`19e24e6`).
 - Ran `/generate-docs` and `/review` on `docs/sync-documentation`: populated `docs/user-guide.md` and `docs/architecture/{overview,api,database,frontend}.md`, updated `README.md` Repository Structure, and verified all relative links.
+- Deleted 3 stale Dependabot remote branches, removed read-only discovery helpers from `ROADMAP.md`, and added a `Todo List Queries` rule to `AGENTS.md` (include `AI_HANDOFF.md`, `ROADMAP.md`, and `gh issue list`).
 
 ## Immediate Next Action
 Commit and open a PR for `docs/sync-documentation` (containing the updated `README.md`, `docs/`, and `.agents/memory/AI_HANDOFF.md`), then begin work on wrapping `POST /api/inventory/import` in an EF Core transaction and adding `WebApplicationFactory` integration tests.
