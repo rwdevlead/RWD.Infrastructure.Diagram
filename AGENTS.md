@@ -49,6 +49,7 @@ All agents must follow the core standards provided by the `rwd-ai-stack` plugin 
 - **Questions Are Inquiries, Not Edits:** Answer questions and propose actions before making changes; do not execute edits on questions alone.
 - **Strict Scope Control:** Do not refactor code outside the defined scope of the instruction without explicit user permission.
 - **Selective Verification:** When changes are strictly limited to comments or documentation, running builds and unit tests is unnecessary.
+- **Todo List Queries:** When the user asks about the "todo list" (or what is left to do), always report repository tasks from `.agents/memory/AI_HANDOFF.md`, planned items in `ROADMAP.md`, and open GitHub issues (`gh issue list`)—never external personal/Home Assistant to-do lists.
 
 ---
 

@@ -18,7 +18,6 @@ This roadmap outlines the high-level direction for **RWD.Infrastructure.Diagram 
 - Enhanced diagram filtering, grouping, and layout presets
 
 ### Infrastructure & Integrations
-- Optional read-only discovery/sync helpers for homelab inventories
 - Improved reverse-proxy deployment examples (Caddy, Nginx, Traefik)
 
 ### Quality & Maintainability
