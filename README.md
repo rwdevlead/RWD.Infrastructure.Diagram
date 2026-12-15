@@ -134,6 +134,7 @@ The application builds a single multi-stage image defined in the root [Dockerfil
 ## 12. Troubleshooting
 * **Swagger Load Exceptions**: Ensure `Swashbuckle.AspNetCore` is pinned to `6.6.2` and no duplicate `Microsoft.AspNetCore.OpenApi` packages are declared in [RWD.Infrastructure.Diagram.Api.csproj](src/Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj).
 * **SQLite Write Permissions**: Verify the Docker host maps the `./data` volume with correct write permissions for the container process.
+* **Non-Root Container Execution**: To run the container as a non-root host user, uncomment `user: "${UID:-1000}:${GID:-1000}"` in [docker-compose.yml](docker-compose.yml) (or pass `--user "$(id -u):$(id -g)"` to `docker run`) and ensure `./data` (and `./certs` if using TLS) are owned/readable by that UID/GID.
 
 ## 13. Contributing & Community
 Contributions are welcome! Please review the following before opening an issue or pull request:
