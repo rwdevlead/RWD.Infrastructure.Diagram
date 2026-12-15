@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/RealWorldDevelopers/RWD.Infrastructure.Diagram/compare/v1.0.0...v1.0.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **api:** wrap inventory import in transaction and add integration tests ([2f5c47b](https://github.com/RealWorldDevelopers/RWD.Infrastructure.Diagram/commit/2f5c47b22f28ee5a04f85205f70364fd72f5900e))
+* **api:** wrap inventory import in transaction and add integration tests ([96d7728](https://github.com/RealWorldDevelopers/RWD.Infrastructure.Diagram/commit/96d7728277584fc5ca0a6867d8abdd67036800f1))
+
 ## 1.0.0 (2026-12-15)
 
 
