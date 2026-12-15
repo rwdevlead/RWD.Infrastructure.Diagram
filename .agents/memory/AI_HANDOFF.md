@@ -1,10 +1,10 @@
 # AI_HANDOFF.md — Active Session Handoff
 
 ## Current Objective
-Complete Work Stream 5 documentation synchronization (`docs/sync-documentation`) and transition into post-`1.0.0` reliability and test-coverage improvements.
+Ship transactional `/api/inventory/import` and `WebApplicationFactory` API integration tests (`feat/transactional-import-tests`), then run release & test/debug container deployment.
 
 ## Current Status
-Repository transferred to `RealWorldDevelopers/RWD.Infrastructure.Diagram`, `v1.0.0` released (PR #24), security hardening & CodeQL Default Setup completed (PR #27, 0 open CodeQL alerts, Terraform `main` ruleset active), and legacy `project-notes/` + duplicate root `settings.json` removed (PR #28). Currently on branch `docs/sync-documentation` with uncommitted documentation updates and this handoff ready to commit and PR.
+On branch `feat/transactional-import-tests` with transactional `/api/inventory/import` (`RollbackAsync(CancellationToken.None)` on `DbUpdateException`), 5 new real-SQLite `WebApplicationFactory<Program>` integration tests, and this handoff ready to commit and PR. All 26 backend tests, 4 frontend tests, and `dotnet format --verify-no-changes` pass.
 
 ## Active Tasks
 | Task | Status | Notes |
@@ -13,11 +13,11 @@ Repository transferred to `RealWorldDevelopers/RWD.Infrastructure.Diagram`, `v1.
 | **Work Stream 2: CI/CD & Publishing** | Complete | `ci.yml`, `release.yml` (`release-please`), and `publish.yml` (GHCR multi-arch); `ci.yml` hardened with `permissions: contents: read`. |
 | **Work Stream 3: Open Source & Contributor Readiness** | Complete | Merged via PR #26 (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `ROADMAP.md`). |
 | **Work Stream 4: Community Growth & Adoption** | Closed (Moved) | Moved to a separate repository; closed here. |
-| **Work Stream 5: Release Verification & Documentation** | In Progress | `/security-scan`, `/review`, `/generate-docs`, and `/handoff` completed; ready to commit & PR `docs/sync-documentation`. |
+| **Work Stream 5: Release Verification & Documentation** | Complete | Merged via PR #29 (`b495678`); docs synchronized and reviewed. |
 | **Repository transfer & `v1.0.0` release** | Complete | Moved to `RealWorldDevelopers/RWD.Infrastructure.Diagram`, local `origin` updated, PR #24 merged (`v1.0.0` tagged). |
 | **Security hardening & CodeQL ruleset** | Complete | PR #27 merged (`ci.yml` permissions, `Applications.tsx` URL scheme validation, non-root Compose docs); Terraform `github_repository_ruleset` applied on `main` (0 open alerts). |
 | **Legacy file cleanup** | Complete | Removed `project-notes/` and duplicate root `settings.json` via PR #28 (`19e24e6`). |
-| **Post-`1.0.0`: Transactional `/api/inventory/import` & API integration tests** | Pending | Identified in `/review`: wrap `POST /api/inventory/import` in a DB transaction and add `WebApplicationFactory` integration tests. |
+| **Post-`1.0.0`: Transactional `/api/inventory/import` & API integration tests** | Complete | Wrapped `POST /api/inventory/import` in an EF Core transaction (`RollbackAsync(CancellationToken.None)`) and added 5 `WebApplicationFactory<Program>` tests on `feat/transactional-import-tests`. |
 | **Run release & test/debug deployment** | Pending | Run release workflow and test/debug container deployment end-to-end. |
 | **Roadmap: Reverse-proxy deployment examples** | Pending | Add Caddy, Nginx, and Traefik examples (`ROADMAP.md`). |
 | **Roadmap: Export/import ergonomics & diagram filtering/presets** | Pending | Schema validation on import, diagram filtering/grouping, and layout presets (`ROADMAP.md`). |
@@ -30,7 +30,8 @@ Repository transferred to `RealWorldDevelopers/RWD.Infrastructure.Diagram`, `v1.
 - Installed `.NET 10.0` SDK side-by-side with `.NET 11.0.100` locally and verified `make test` passes (21 backend + 4 frontend tests).
 - Removed `project-notes/` and duplicate root `settings.json` via PR #28 (`19e24e6`).
 - Ran `/generate-docs` and `/review` on `docs/sync-documentation`: populated `docs/user-guide.md` and `docs/architecture/{overview,api,database,frontend}.md`, updated `README.md` Repository Structure, and verified all relative links.
-- Deleted 3 stale Dependabot remote branches, removed read-only discovery helpers from `ROADMAP.md`, and added a `Todo List Queries` rule to `AGENTS.md` (include `AI_HANDOFF.md`, `ROADMAP.md`, and `gh issue list`).
+- Deleted 3 stale Dependabot remote branches, removed read-only discovery helpers from `ROADMAP.md`, and added a `Todo List Queries` rule to `AGENTS.md` (include `AI_HANDOFF.md`, `ROADMAP.md`, and `gh issue list`), merged via PR #30 (`8226b2b`).
+- Wrapped `POST /api/inventory/import` in an EF Core transaction (`RollbackAsync(CancellationToken.None)` on `DbUpdateException`), added `Microsoft.AspNetCore.Mvc.Testing` (`10.0.12`), exposed `public partial class Program`, and added 5 `WebApplicationFactory<Program>` integration tests in `ApiIntegrationTests.cs` on `feat/transactional-import-tests` (26 backend + 4 frontend tests passing, `dotnet format --verify-no-changes` clean).
 
 ## Immediate Next Action
-Commit and open a PR for `docs/sync-documentation` (containing the updated `README.md`, `docs/`, and `.agents/memory/AI_HANDOFF.md`), then begin work on wrapping `POST /api/inventory/import` in an EF Core transaction and adding `WebApplicationFactory` integration tests.
+Commit and open a PR for `feat/transactional-import-tests`, merge to `main`, then run release & test/debug container deployment end-to-end.
