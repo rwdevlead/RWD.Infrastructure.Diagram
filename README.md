@@ -121,15 +121,21 @@ The application builds a single multi-stage image defined in the root [Dockerfil
 ├── Makefile
 ├── Dockerfile
 ├── docker-compose.yml
-├── .agents/                  # Project AI standards, memory, skills, and templates
+├── docker-compose.tls.yml
+├── .agents/                                           # Project AI memory & settings
+├── docs/                                              # Installation, user guide, and architecture docs
+│   └── architecture/                                  # Overview, API, database, and frontend architecture
 ├── src/
 │   ├── Backend/
 │   │   ├── RWD.Infrastructure.Diagram.Core/           # Entities & interfaces
 │   │   ├── RWD.Infrastructure.Diagram.Infrastructure/ # DB context & repository implementations
-│   │   └── RWD.Infrastructure.Diagram.Api/            # Minimal API controllers & Program.cs
+│   │   └── RWD.Infrastructure.Diagram.Api/            # Minimal API endpoints & Program.cs
 │   └── Frontend/                                      # React web application
+├── test/                                              # Backend xUnit test suite
 └── data/                                              # Default directory for host SQLite files
 ```
+
+For detailed documentation, see the [User Guide](docs/user-guide.md), [Installation Guide](docs/installation.md), and [Architecture Overview](docs/architecture/overview.md).
 
 ## 12. Troubleshooting
 * **Swagger Load Exceptions**: Ensure `Swashbuckle.AspNetCore` is pinned to `6.6.2` and no duplicate `Microsoft.AspNetCore.OpenApi` packages are declared in [RWD.Infrastructure.Diagram.Api.csproj](src/Backend/RWD.Infrastructure.Diagram.Api/RWD.Infrastructure.Diagram.Api.csproj).
